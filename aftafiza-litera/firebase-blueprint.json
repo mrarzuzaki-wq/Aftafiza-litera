@@ -1,0 +1,189 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "bio": { "type": "string" },
+        "photo": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "LiteraryWork": {
+      "title": "Literary Work",
+      "description": "Literary work uploaded by users",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "authorId": { "type": "string" },
+        "category": { "type": "string" },
+        "snippet": { "type": "string" },
+        "content": { "type": "string" },
+        "readTime": { "type": "string" },
+        "date": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "author", "authorId", "category", "content"]
+    },
+    "Feedback": {
+      "title": "Feedback and Aspirations",
+      "description": "Feedback and aspirations from students",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string" },
+        "name": { "type": "string" },
+        "isAnonymous": { "type": "boolean" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subject", "message"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Stored user profile information"
+    },
+    "works/{workId}": {
+      "schema": "LiteraryWork",
+      "description": "Stored literary works"
+    },
+    "feedback/{feedbackId}": {
+      "schema": "Feedback",
+      "description": "Stored student feedback and aspirations"
+    },
+    "works/{workId}/likes/{likeId}": {
+      "schema": "Like",
+      "description": "Likes on literary works"
+    },
+    "works/{workId}/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Comments on literary works"
+    },
+    "feedback/{feedbackId}/likes/{likeId}": {
+      "schema": "Like",
+      "description": "Likes on feedback"
+    },
+    "feedback/{feedbackId}/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Comments/responses on feedback"
+    },
+    "notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "User notifications"
+    },
+    "follows/{followId}": {
+      "schema": "Follow",
+      "description": "Who follows whom"
+    }
+  },
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "bio": { "type": "string" },
+        "photo": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "followerCount": { "type": "number", "default": 0 },
+        "followingCount": { "type": "number", "default": 0 }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "Notification": {
+      "title": "User Notification",
+      "description": "Notification for interactive events",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Recipient UID" },
+        "fromName": { "type": "string" },
+        "fromId": { "type": "string" },
+        "type": { "type": "string", "enum": ["like", "comment", "publish"] },
+        "targetId": { "type": "string", "description": "ID of the specific work or feedback" },
+        "targetType": { "type": "string", "enum": ["works", "feedback"] },
+        "targetTitle": { "type": "string" },
+        "isRead": { "type": "boolean", "default": false },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "fromName", "targetId", "targetType"]
+    },
+    "Follow": {
+      "title": "Follow Relationship",
+      "description": "Mapping of followers",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "followingId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "followingId"]
+    },
+    "LiteraryWork": {
+      "title": "Literary Work",
+      "description": "Literary work uploaded by users",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "authorId": { "type": "string" },
+        "category": { "type": "string" },
+        "snippet": { "type": "string" },
+        "content": { "type": "string" },
+        "readTime": { "type": "string" },
+        "date": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "likesCount": { "type": "number", "default": 0 },
+        "commentsCount": { "type": "number", "default": 0 }
+      },
+      "required": ["title", "author", "authorId", "category", "content"]
+    },
+    "Feedback": {
+      "title": "Feedback and Aspirations",
+      "description": "Feedback and aspirations from students",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject": { "type": "string" },
+        "name": { "type": "string" },
+        "isAnonymous": { "type": "boolean" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "likesCount": { "type": "number", "default": 0 },
+        "commentsCount": { "type": "number", "default": 0 }
+      },
+      "required": ["subject", "message"]
+    },
+    "Like": {
+      "title": "Interaction Like",
+      "description": "A like interaction",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID or 'anonymous'" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId"]
+    },
+    "Comment": {
+      "title": "Interaction Comment",
+      "description": "A comment or response interaction",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID or 'anonymous'" },
+        "name": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "content"]
+    }
+  }
+}
